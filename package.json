@@ -1,0 +1,33 @@
+{
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@devvit/web": "0.12.10",
+    "devvit": "0.12.10",
+    "express": "5.1.0",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.1.6",
+    "@types/express": "5.0.1",
+    "@types/react": "19.1.4",
+    "@types/react-dom": "19.1.5",
+    "@vitejs/plugin-react": "4.4.1",
+    "concurrently": "9.1.2",
+    "tailwindcss": "4.1.6",
+    "typescript": "5.8.2",
+    "vite": "6.2.4"
+  },
+  "scripts": {
+    "build:client": "cd src/client && vite build",
+    "build:server": "cd src/server && vite build",
+    "build": "npm run build:client && npm run build:server",
+    "dev": "concurrently -k -p \"[{name}]\" -n \"CLIENT,SERVER,DEVVIT\" \"npm run dev:client\" \"npm run dev:server\" \"npm run dev:devvit\"",
+    "dev:client": "cd src/client && vite build --watch",
+    "dev:server": "cd src/server && vite build --watch",
+    "dev:devvit": "devvit playtest",
+    "deploy": "npm run build && devvit upload",
+    "launch": "npm run build && npm run deploy && devvit publish"
+  }
+}
